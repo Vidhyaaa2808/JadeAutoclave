@@ -25,7 +25,7 @@ test('createGameSession triggers lose on overpressure or counterweight collision
   session.start(2);
 
   store.getState().puzzle.pressure = 100;
-  session.step(0.016, {});
+  session.step(0, {});
   assert.equal(store.getState().scene, SCENES.LOST);
   assert.match(store.getState().failureReason, /overpressure/i);
 

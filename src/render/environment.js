@@ -86,3 +86,37 @@ export function renderMechanicalGarden(
   ctx.fillStyle = `rgba(160, 232, 200, ${Math.max(0, Math.min(0.45, fogDensity))})`;
   ctx.fillRect(drift - 60, height * 0.62, width + 120, height * 0.14);
 }
+
+/**
+ * Renders the Celestial Trial environment for Level 4 with starlit sky,
+ * astrolabe rings, and dense celestial mist.
+ */
+export function renderCelestialTrial(
+  ctx,
+  { width, height, timeSeconds = 0, fogDensity = 0.34 } = {},
+) {
+  const sky = ctx.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#070b1a');
+  sky.addColorStop(0.55, '#131d3b');
+  sky.addColorStop(1, '#1d2b4f');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, height);
+
+  // Astrolabe rings
+  ctx.strokeStyle = 'rgba(224, 185, 110, 0.45)';
+  ctx.lineWidth = 3;
+  for (const r of [120, 200, 280]) {
+    ctx.beginPath();
+    ctx.arc(width * 0.5, height * 0.42, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // Celestial stone floor
+  ctx.fillStyle = '#1b2238';
+  ctx.fillRect(0, height * 0.8, width, height * 0.2);
+
+  // Dense celestial fog
+  const drift = Math.sin(timeSeconds * 0.55) * 70;
+  ctx.fillStyle = `rgba(155, 190, 240, ${Math.max(0, Math.min(0.5, fogDensity))})`;
+  ctx.fillRect(drift - 80, height * 0.58, width + 160, height * 0.18);
+}

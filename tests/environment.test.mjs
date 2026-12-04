@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   renderImperialTerrace,
   renderMechanicalGarden,
+  renderCelestialTrial,
 } from '../src/render/environment.js';
 
 test('renderImperialTerrace draws sky, silhouettes, pillars, and mist cleanly', () => {
@@ -48,4 +49,22 @@ test('renderMechanicalGarden draws greenhouse arches, aqueducts, and mist', () =
   renderMechanicalGarden(mockCtx, { width: 1280, height: 720, timeSeconds: 1.0 });
   assert.equal(calls.filter((c) => c[0] === 'arc').length, 3);
   assert.ok(calls.filter((c) => c[0] === 'fillRect').length >= 4);
+});
+
+test('renderCelestialTrial draws astrolabe rings and celestial fog', () => {
+  const calls = [];
+  const mockCtx = {
+    fillStyle: '',
+    strokeStyle: '',
+    lineWidth: 1,
+    createLinearGradient: () => ({ addColorStop: () => {} }),
+    fillRect: (...args) => calls.push(['fillRect', ...args]),
+    beginPath: () => {},
+    arc: () => calls.push(['arc']),
+    stroke: () => calls.push(['stroke']),
+  };
+
+  renderCelestialTrial(mockCtx, { width: 1280, height: 720, timeSeconds: 2.0 });
+  assert.equal(calls.filter((c) => c[0] === 'arc').length, 3);
+  assert.ok(calls.filter((c) => c[0] === 'fillRect').length >= 3);
 });

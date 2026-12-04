@@ -48,3 +48,41 @@ export function renderImperialTerrace(
   ctx.fillStyle = `rgba(176, 224, 212, ${Math.max(0, Math.min(0.45, fogDensity))})`;
   ctx.fillRect(drift - 60, height * 0.64, width + 120, height * 0.14);
 }
+
+/**
+ * Renders the Mechanical Garden environment for Level 3 with brass greenhouse
+ * arches, jade aqueducts, and drifting botanical mist.
+ */
+export function renderMechanicalGarden(
+  ctx,
+  { width, height, timeSeconds = 0, fogDensity = 0.18 } = {},
+) {
+  const sky = ctx.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#0d1d18');
+  sky.addColorStop(0.55, '#19372e');
+  sky.addColorStop(1, '#22493d');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, height);
+
+  // Brass greenhouse arches
+  ctx.strokeStyle = '#b98f4e';
+  ctx.lineWidth = 4;
+  for (const ax of [width * 0.25, width * 0.5, width * 0.75]) {
+    ctx.beginPath();
+    ctx.arc(ax, height * 0.78, 170, Math.PI, 0);
+    ctx.stroke();
+  }
+
+  // Jade aqueducts
+  ctx.fillStyle = '#2c6b5a';
+  ctx.fillRect(0, height * 0.72, width, 16);
+
+  // Garden stone floor
+  ctx.fillStyle = '#1f362f';
+  ctx.fillRect(0, height * 0.78, width, height * 0.22);
+
+  // Drifting botanical mist
+  const drift = Math.cos(timeSeconds * 0.45) * 48;
+  ctx.fillStyle = `rgba(160, 232, 200, ${Math.max(0, Math.min(0.45, fogDensity))})`;
+  ctx.fillRect(drift - 60, height * 0.62, width + 120, height * 0.14);
+}

@@ -4,6 +4,7 @@ import {
   createPinLock,
   evaluateCrystalBalance,
   attemptPinUnlock,
+  attemptSequentialPinUnlock,
 } from '../src/mechanics/pinlock.js';
 
 test('evaluateCrystalBalance checks tilt threshold', () => {
@@ -51,4 +52,18 @@ test('attemptPinUnlock enforces pressure, balance, and timing conditions', () =>
   });
   assert.equal(success.unlocked, true);
   assert.equal(pin.unlocked, true);
+});
+
+test('attemptSequentialPinUnlock enforces strict pin order', () => {
+  const pins = [
+    createPinLock({ id: 'p1' }),
+    createPinLock({ id: 'p2' }),
+  ];
+
+  const outOfOrder = attemptSequentialPinUnlock(pins, 1, { pressureBand: 'safe' });
+  assert.equal(outOfOrder.unlocked, false);
+  assert.match(outOfOrder.reason, /Pin 1 before Pin 2/);
+
+  assert.equal(attemptSequentialPinUnlock(pins, 0, { pressureBand: 'safe' }).unlocked, true);
+  assert.equal(attemptSequentialPinUnlock(pins, 1, { pressureBand: 'safe' }).unlocked, true);
 });

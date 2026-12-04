@@ -63,3 +63,22 @@ export function attemptPinUnlock(
   pin.unlocked = true;
   return { unlocked: true, reason: 'Pin unlocked' };
 }
+
+/**
+ * Enforces sequential pin-lock unlocking: a pin can only unlock if all
+ * preceding pins in the sequence are already unlocked.
+ */
+export function attemptSequentialPinUnlock(pins, index, context) {
+  if (index < 0 || index >= pins.length) {
+    return { unlocked: false, reason: 'Invalid pin index' };
+  }
+  for (let i = 0; i < index; i++) {
+    if (!pins[i].unlocked) {
+      return {
+        unlocked: false,
+        reason: `Unlock Pin ${i + 1} before Pin ${index + 1}`,
+      };
+    }
+  }
+  return attemptPinUnlock(pins[index], context);
+}

@@ -4,6 +4,7 @@ import {
   renderImperialTerrace,
   renderMechanicalGarden,
   renderCelestialTrial,
+  renderImperialSanctum,
 } from '../src/render/environment.js';
 
 test('renderImperialTerrace draws sky, silhouettes, pillars, and mist cleanly', () => {
@@ -67,4 +68,16 @@ test('renderCelestialTrial draws astrolabe rings and celestial fog', () => {
   renderCelestialTrial(mockCtx, { width: 1280, height: 720, timeSeconds: 2.0 });
   assert.equal(calls.filter((c) => c[0] === 'arc').length, 3);
   assert.ok(calls.filter((c) => c[0] === 'fillRect').length >= 3);
+});
+
+test('renderImperialSanctum draws obelisks, sanctum floor, and mist', () => {
+  const calls = [];
+  const mockCtx = {
+    fillStyle: '',
+    createLinearGradient: () => ({ addColorStop: () => {} }),
+    fillRect: (...args) => calls.push(['fillRect', ...args]),
+  };
+
+  renderImperialSanctum(mockCtx, { width: 1280, height: 720, timeSeconds: 2.0 });
+  assert.ok(calls.filter((c) => c[0] === 'fillRect').length >= 9);
 });

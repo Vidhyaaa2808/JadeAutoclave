@@ -120,3 +120,36 @@ export function renderCelestialTrial(
   ctx.fillStyle = `rgba(155, 190, 240, ${Math.max(0, Math.min(0.5, fogDensity))})`;
   ctx.fillRect(drift - 80, height * 0.58, width + 160, height * 0.18);
 }
+
+/**
+ * Renders the Grand Imperial Sanctum environment for Level 5 with
+ * golden-jade obelisks and heavy imperial mist.
+ */
+export function renderImperialSanctum(
+  ctx,
+  { width, height, timeSeconds = 0, fogDensity = 0.38 } = {},
+) {
+  const sky = ctx.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, '#140c18');
+  sky.addColorStop(0.55, '#2b1630');
+  sky.addColorStop(1, '#1d3632');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, width, height);
+
+  // Golden-jade obelisks
+  for (const ox of [width * 0.16, width * 0.5, width * 0.84]) {
+    ctx.fillStyle = '#2c2233';
+    ctx.fillRect(ox - 22, height * 0.24, 44, height * 0.56);
+    ctx.fillStyle = '#e0a96d';
+    ctx.fillRect(ox - 5, height * 0.28, 10, height * 0.44);
+  }
+
+  // Sanctum floor
+  ctx.fillStyle = '#251e2c';
+  ctx.fillRect(0, height * 0.8, width, height * 0.2);
+
+  // Heavy imperial mist
+  const drift = Math.cos(timeSeconds * 0.65) * 80;
+  ctx.fillStyle = `rgba(218, 196, 232, ${Math.max(0, Math.min(0.5, fogDensity))})`;
+  ctx.fillRect(drift - 90, height * 0.56, width + 180, height * 0.2);
+}

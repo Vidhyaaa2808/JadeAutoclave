@@ -16,7 +16,9 @@ test('end-to-end progression from Level 1 through Level 2 and restart', () => {
 
   const l1 = session.getLevel();
   session.interactWithObject(l1.valves[0]);
-  session.step(3.0, {});
+  for (let i = 0; i < 60; i++) {
+    session.step(0.05, {});
+  }
   for (const sol of l1.solenoids) {
     assert.equal(session.interactWithObject(sol).ok, true);
   }

@@ -6,12 +6,20 @@ export const SCENES = Object.freeze({
   LOST: 'lost',
 });
 
+const LEVEL_PIN_COUNTS = Object.freeze({
+  1: 2,
+  2: 3,
+  3: 3,
+  4: 4,
+  5: 4,
+});
+
 /**
- * Creates a clean initial game state for the given level ID (1 or 2).
+ * Creates a clean initial game state for the given level ID (1 to 5).
  */
 export function createInitialGameState(levelId = 1) {
-  if (levelId !== 1 && levelId !== 2) {
-    throw new Error(`Invalid levelId: ${levelId}. Expected 1 or 2.`);
+  if (!Number.isInteger(levelId) || levelId < 1 || levelId > 5) {
+    throw new Error(`Invalid levelId: ${levelId}. Expected 1..5.`);
   }
 
   return {
@@ -34,7 +42,7 @@ export function createInitialGameState(levelId = 1) {
       safeBandMax: 70,
       objectivesComplete: false,
       unlockedPins: 0,
-      totalPins: levelId === 1 ? 2 : 3,
+      totalPins: LEVEL_PIN_COUNTS[levelId],
     },
   };
 }

@@ -15,7 +15,7 @@ test('createInitialGameState validates levelId and sets defaults', () => {
   const s2 = createInitialGameState(2);
   assert.equal(s2.puzzle.totalPins, 3);
 
-  assert.throws(() => createInitialGameState(3), /Invalid levelId/);
+  assert.throws(() => createInitialGameState(6), /Invalid levelId/);
 });
 
 test('state store enforces explicit transitions and rejects incomplete win', () => {

@@ -2,19 +2,37 @@ import { isWithinInteractRange, rectsOverlap, stepPlayerPhysics } from './physic
 import { SCENES } from './state.js';
 import { createLevel1, interactLevel1Object, updateLevel1 } from '../levels/level1.js';
 import { createLevel2, interactLevel2Object, updateLevel2 } from '../levels/level2.js';
+import { createLevel3, interactLevel3Object, updateLevel3 } from '../levels/level3.js';
+import { createLevel4, interactLevel4Object, updateLevel4 } from '../levels/level4.js';
+import { createLevel5, interactLevel5Object, updateLevel5 } from '../levels/level5.js';
+
+const LEVEL_REGISTRY = {
+  1: { create: createLevel1, update: updateLevel1, interact: interactLevel1Object },
+  2: { create: createLevel2, update: updateLevel2, interact: interactLevel2Object },
+  3: { create: createLevel3, update: updateLevel3, interact: interactLevel3Object },
+  4: { create: createLevel4, update: updateLevel4, interact: interactLevel4Object },
+  5: { create: createLevel5, update: updateLevel5, interact: interactLevel5Object },
+};
 
 /**
- * Coordinates active level lifecycle, win/lose evaluation, and instant restart.
+ * Coordinates 5-level lifecycle, progression unlocking, win/lose evaluation,
+ * and instant restart.
  */
 export function createGameSession({ stateStore }) {
   let level = createLevel1();
+  let unlockedLevel = 1;
+  const completedLevels = new Set();
 
   const loadLevel = (levelId) => {
-    level = levelId === 2 ? createLevel2() : createLevel1();
+    const entry = LEVEL_REGISTRY[levelId] || LEVEL_REGISTRY[1];
+    level = entry.create();
     return level;
   };
 
   const start = (levelId = 1) => {
+    if (levelId > unlockedLevel) {
+      throw new Error(`Level ${levelId} is locked (unlocked up to ${unlockedLevel}).`);
+    }
     stateStore.startLevel(levelId);
     return loadLevel(levelId);
   };
@@ -22,6 +40,14 @@ export function createGameSession({ stateStore }) {
   const restart = () => {
     const currentId = stateStore.getState().levelId;
     return start(currentId);
+  };
+
+  const advanceToNextLevel = () => {
+    const currentId = stateStore.getState().levelId;
+    if (currentId >= 5) {
+      return start(1);
+    }
+    return start(currentId + 1);
   };
 
   const step = (dt, movementInput = {}) => {
@@ -33,11 +59,8 @@ export function createGameSession({ stateStore }) {
     state.elapsedSeconds += dt;
     stepPlayerPhysics(state.player, movementInput, level.platforms, dt);
 
-    if (level.id === 1) {
-      updateLevel1(level, state, dt);
-    } else {
-      updateLevel2(level, state, dt);
-    }
+    const entry = LEVEL_REGISTRY[level.id] || LEVEL_REGISTRY[1];
+    entry.update(level, state, dt);
 
     if (state.puzzle.pressure >= 100) {
       stateStore.lose('Autoclave overpressure');
@@ -57,6 +80,10 @@ export function createGameSession({ stateStore }) {
     }
 
     if (state.puzzle.objectivesComplete) {
+      completedLevels.add(level.id);
+      if (level.id < 5 && unlockedLevel < level.id + 1) {
+        unlockedLevel = level.id + 1;
+      }
       stateStore.win();
     }
 
@@ -68,10 +95,8 @@ export function createGameSession({ stateStore }) {
     if (state.scene !== SCENES.PLAYING) {
       return { ok: false, message: 'Game is not active.' };
     }
-    if (level.id === 1) {
-      return interactLevel1Object(level, state, obj);
-    }
-    return interactLevel2Object(level, state, obj);
+    const entry = LEVEL_REGISTRY[level.id] || LEVEL_REGISTRY[1];
+    return entry.interact(level, state, obj);
   };
 
   const interactNearest = () => {
@@ -83,8 +108,12 @@ export function createGameSession({ stateStore }) {
 
   return {
     getLevel: () => level,
+    getUnlockedLevel: () => unlockedLevel,
+    getCompletedLevels: () => Array.from(completedLevels),
+    isGameComplete: () => completedLevels.has(5),
     start,
     restart,
+    advanceToNextLevel,
     step,
     interactWithObject,
     interactNearest,

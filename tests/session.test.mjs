@@ -20,9 +20,12 @@ test('createGameSession triggers win on objective completion and supports instan
 });
 
 test('createGameSession triggers lose on overpressure or counterweight collision', () => {
-  const store = createGameStateStore(2);
+  const store = createGameStateStore(1);
   const session = createGameSession({ stateStore: store });
-  session.start(2);
+  session.start(1);
+  store.getState().puzzle.objectivesComplete = true;
+  session.step(0, {});
+  session.advanceToNextLevel(); // unlocks and starts Level 2
 
   store.getState().puzzle.pressure = 100;
   session.step(0, {});
@@ -36,4 +39,25 @@ test('createGameSession triggers lose on overpressure or counterweight collision
   session.step(0, {});
   assert.equal(store.getState().scene, SCENES.LOST);
   assert.match(store.getState().failureReason, /counterweight/i);
+});
+
+test('createGameSession enforces 5-level unlocking and progression', () => {
+  const store = createGameStateStore(1);
+  const session = createGameSession({ stateStore: store });
+
+  assert.throws(() => session.start(2), /Level 2 is locked/);
+  session.start(1);
+
+  for (let lvl = 1; lvl <= 5; lvl++) {
+    assert.equal(session.getLevel().id, lvl);
+    store.getState().puzzle.objectivesComplete = true;
+    session.step(0, {});
+    assert.equal(store.getState().scene, SCENES.WON);
+    if (lvl < 5) {
+      session.advanceToNextLevel();
+    }
+  }
+
+  assert.equal(session.getUnlockedLevel(), 5);
+  assert.equal(session.isGameComplete(), true);
 });

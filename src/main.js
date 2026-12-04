@@ -9,7 +9,12 @@ import { SCENES, createGameStateStore } from './engine/state.js';
 import { renderInteractiveObject, renderPlayer } from './entities/objects.js';
 import { renderEpicycleArm } from './mechanics/epicycle.js';
 import { renderCounterweights, renderSteamParticles } from './render/effects.js';
-import { renderImperialTerrace } from './render/environment.js';
+import {
+  renderCelestialTrial,
+  renderImperialSanctum,
+  renderImperialTerrace,
+  renderMechanicalGarden,
+} from './render/environment.js';
 import { renderHud } from './render/hud.js';
 
 /**
@@ -72,8 +77,8 @@ export function initApp() {
     },
     onRestart: () => {
       const state = stateStore.getState();
-      if (state.scene === SCENES.WON && state.levelId === 1) {
-        session.start(2);
+      if (state.scene === SCENES.WON && state.levelId < 5) {
+        session.advanceToNextLevel();
       } else {
         session.restart();
       }
@@ -90,12 +95,21 @@ export function initApp() {
       const state = stateStore.getState();
       const level = session.getLevel();
 
-      renderImperialTerrace(ctx, {
+      const envOptions = {
         width: logicalWidth,
         height: logicalHeight,
         timeSeconds: state.elapsedSeconds,
         fogDensity: level.fogDensity,
-      });
+      };
+      if (level.environment === 'mechanical_garden') {
+        renderMechanicalGarden(ctx, envOptions);
+      } else if (level.environment === 'celestial_trial') {
+        renderCelestialTrial(ctx, envOptions);
+      } else if (level.environment === 'imperial_sanctum') {
+        renderImperialSanctum(ctx, envOptions);
+      } else {
+        renderImperialTerrace(ctx, envOptions);
+      }
 
       for (const plat of level.platforms) {
         renderInteractiveObject(ctx, plat);

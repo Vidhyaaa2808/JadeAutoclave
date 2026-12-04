@@ -1,8 +1,10 @@
 import { GAME_CONFIG } from './config.js';
 import { createCanvasController } from './engine/canvas.js';
+import { createGameLoop } from './engine/loop.js';
+import { SCENES, createGameStateStore } from './engine/state.js';
 
 /**
- * Bootstraps the application and initializes the HTML5 Canvas foundation.
+ * Bootstraps the application, state store, canvas, and main game loop.
  */
 export function initApp() {
   document.title = GAME_CONFIG.title;
@@ -12,12 +14,30 @@ export function initApp() {
   }
 
   const canvasController = createCanvasController(container, GAME_CONFIG);
-  const { ctx, logicalWidth, logicalHeight } = canvasController;
+  const stateStore = createGameStateStore(1);
 
-  ctx.fillStyle = '#101c1f';
-  ctx.fillRect(0, 0, logicalWidth, logicalHeight);
+  const loop = createGameLoop({
+    maxDeltaSeconds: GAME_CONFIG.maxDeltaSeconds,
+    onUpdate: (dt) => {
+      const state = stateStore.getState();
+      if (state.scene === SCENES.PLAYING) {
+        state.elapsedSeconds += dt;
+      }
+    },
+    onRender: () => {
+      const { ctx, logicalWidth, logicalHeight } = canvasController;
+      ctx.fillStyle = '#101c1f';
+      ctx.fillRect(0, 0, logicalWidth, logicalHeight);
+    },
+  });
 
-  return canvasController;
+  loop.start();
+
+  return {
+    canvasController,
+    stateStore,
+    loop,
+  };
 }
 
 if (typeof document !== 'undefined') {

@@ -23,3 +23,9 @@ body {
   align-items: center;
   justify-content: center;
 }
+
+#app canvas {
+  display: block;
+  background-color: #101c1f;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}

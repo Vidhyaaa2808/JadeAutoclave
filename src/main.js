@@ -2,6 +2,7 @@ import { GAME_CONFIG } from './config.js';
 import { createCanvasController } from './engine/canvas.js';
 import { createGameLoop } from './engine/loop.js';
 import { SCENES, createGameStateStore } from './engine/state.js';
+import { renderImperialTerrace } from './render/environment.js';
 
 /**
  * Bootstraps the application, state store, canvas, and main game loop.
@@ -26,8 +27,12 @@ export function initApp() {
     },
     onRender: () => {
       const { ctx, logicalWidth, logicalHeight } = canvasController;
-      ctx.fillStyle = '#101c1f';
-      ctx.fillRect(0, 0, logicalWidth, logicalHeight);
+      const state = stateStore.getState();
+      renderImperialTerrace(ctx, {
+        width: logicalWidth,
+        height: logicalHeight,
+        timeSeconds: state.elapsedSeconds,
+      });
     },
   });
 

@@ -22,7 +22,7 @@ test('project structure has required entry files', () => {
 });
 
 test('GAME_CONFIG defines valid logical dimensions and timing bounds', () => {
-  assert.equal(GAME_CONFIG.title, 'OrrerySolenoid');
+  assert.equal(GAME_CONFIG.title, 'JadeAutoclave');
   assert.equal(typeof GAME_CONFIG.logicalWidth, 'number');
   assert.equal(typeof GAME_CONFIG.logicalHeight, 'number');
   assert.ok(GAME_CONFIG.logicalWidth > 0);

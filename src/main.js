@@ -16,9 +16,10 @@ import {
   renderMechanicalGarden,
 } from './render/environment.js';
 import { renderHud } from './render/hud.js';
+import { createLevelSelectOverlay } from './render/levelSelect.js';
 
 /**
- * Bootstraps OrrerySolenoid with canvas, state, session, input, audio, and loop.
+ * Bootstraps JadeAutoclave with canvas, state, session, input, audio, and loop.
  */
 export function initApp() {
   document.title = GAME_CONFIG.title;
@@ -31,6 +32,17 @@ export function initApp() {
   const stateStore = createGameStateStore(1);
   const session = createGameSession({ stateStore });
   const audio = createAudioController();
+  let muted = false;
+  const levelSelect = createLevelSelectOverlay(container, {
+    onSelectLevel: (levelId) => {
+      session.start(levelId);
+    },
+    onToggleSound: () => {
+      muted = !muted;
+      audio.setMuted(muted);
+    },
+    isMuted: () => muted,
+  });
 
   const handleInteractResult = (res) => {
     if (res.ok) {
@@ -130,6 +142,11 @@ export function initApp() {
         state,
         level,
       });
+      levelSelect.render(
+        state,
+        session.getUnlockedLevel(),
+        session.getCompletedLevels(),
+      );
     },
   });
 

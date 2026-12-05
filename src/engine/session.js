@@ -110,6 +110,8 @@ export function createGameSession({ stateStore }) {
     getLevel: () => level,
     getUnlockedLevel: () => unlockedLevel,
     getCompletedLevels: () => Array.from(completedLevels),
+    getUnlockedLevel: () => unlockedLevel,
+    getCompletedLevels: () => Array.from(completedLevels),
     isGameComplete: () => completedLevels.has(5),
     start,
     restart,

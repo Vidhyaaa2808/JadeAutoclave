@@ -17,6 +17,7 @@ body {
 }
 
 #app {
+  position: relative;
   width: 100%;
   height: 100%;
   display: flex;
@@ -28,4 +29,225 @@ body {
   display: block;
   background-color: #101c1f;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+.level-select-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 25%, rgba(18, 32, 48, 0.94), rgba(7, 13, 22, 0.97));
+  z-index: 10;
+  padding: 20px;
+}
+
+.level-select-panel {
+  width: min(1040px, 95vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: rgba(11, 20, 34, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 12px;
+  padding: 22px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  color: #e6efe9;
+}
+
+.ls-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.ls-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #8fa3b8;
+}
+
+.ls-sound-btn {
+  background: rgba(25, 38, 56, 0.9);
+  color: #d6e2ec;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ls-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.ls-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #f4f6f8;
+  margin-bottom: 6px;
+}
+
+.ls-subtitle {
+  font-size: 13px;
+  color: #9cb0c4;
+  max-width: 560px;
+  margin: 0 auto 14px;
+  line-height: 1.45;
+}
+
+.ls-progress-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #9cb0c4;
+}
+
+.ls-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 165, 190, 0.25);
+  background: rgba(18, 30, 46, 0.9);
+}
+
+.ls-pill.active {
+  border-color: #d4af37;
+  color: #f2d479;
+}
+
+.ls-pill.done {
+  border-color: #4ee1b5;
+  color: #4ee1b5;
+}
+
+.ls-dash {
+  color: #4a5d73;
+}
+
+.ls-progress-count {
+  margin-left: 8px;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+
+.ls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ls-card {
+  background: rgba(15, 27, 44, 0.88);
+  border: 1px solid rgba(140, 165, 190, 0.2);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ls-card.unlocked {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.12);
+}
+
+.ls-card.locked {
+  opacity: 0.68;
+}
+
+.ls-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.ls-card-code {
+  color: #9cb0c4;
+  letter-spacing: 0.08em;
+}
+
+.ls-tier {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
+  color: #d6e2ec;
+}
+
+.ls-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  border: 1px solid rgba(140, 165, 190, 0.25);
+}
+
+.ls-status.active {
+  color: #f2d479;
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.ls-status.done {
+  color: #4ee1b5;
+  border-color: rgba(78, 225, 181, 0.5);
+}
+
+.ls-card-title {
+  font-size: 16px;
+  color: #f4f6f8;
+  margin-top: 2px;
+}
+
+.ls-card-sub {
+  font-size: 12px;
+  color: #8fa3b8;
+}
+
+.ls-card-desc {
+  font-size: 12px;
+  color: #9cb0c4;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.ls-card-tags {
+  font-size: 11px;
+  color: #62b6cb;
+  margin-top: 2px;
+}
+
+.ls-engage-btn {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.ls-engage-btn.primary {
+  background: linear-gradient(180deg, #f3d77c, #d4af37);
+  color: #131c28;
+}
+
+.ls-engage-btn.disabled {
+  background: rgba(25, 38, 56, 0.7);
+  color: #6b7f94;
+  cursor: not-allowed;
+  border: 1px solid rgba(140, 165, 190, 0.15);
+}
+
+.ls-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 11px;
+  color: #8fa3b8;
+  border-top: 1px solid rgba(140, 165, 190, 0.15);
+  padding-top: 12px;
 }

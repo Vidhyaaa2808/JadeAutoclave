@@ -67,7 +67,7 @@ export function renderHud(ctx, { width, height, state, level }) {
     ctx.font = 'bold 34px system-ui, sans-serif';
 
     if (state.scene === SCENES.MENU) {
-      ctx.fillText('ORRERY SOLENOID', width / 2, height / 2 - 20);
+      ctx.fillText('JADE AUTOCLAVE', width / 2, height / 2 - 20);
       ctx.font = '18px system-ui, sans-serif';
       ctx.fillText('Press E or Click to Begin', width / 2, height / 2 + 20);
     } else if (state.scene === SCENES.PAUSED) {

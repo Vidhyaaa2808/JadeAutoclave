@@ -1,8 +1,8 @@
 /**
- * Central static configuration for OrrerySolenoid.
+ * Central static configuration for JadeAutoclave.
  */
 export const GAME_CONFIG = Object.freeze({
-  title: 'OrrerySolenoid',
+  title: 'JadeAutoclave',
   logicalWidth: 1280,
   logicalHeight: 720,
   targetFps: 60,

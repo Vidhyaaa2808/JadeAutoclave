@@ -1,7 +1,7 @@
 export const PHYSICS_CONFIG = Object.freeze({
   gravity: 1350,
   moveSpeed: 260,
-  jumpVelocity: -520,
+  jumpVelocity: -620,
   maxFallSpeed: 850,
   interactRadius: 68,
 });
